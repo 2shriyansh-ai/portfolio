@@ -1,239 +1,38 @@
-import { AmbientBackground } from "./AmbientBackground";
+import { useEffect, useState } from "react";
 
 const projects = [
-  {
-    index: "01",
-    kind: "FLAGSHIP ANALYTICS PRODUCT",
-    title: "QuickCommerce Pulse",
-    description:
-      "An end-to-end intelligence product built on two honest, separate data tracks: delivery benchmarking and Hyderabad restaurant analysis.",
-    metrics: [
-      ["2,075", "real records"],
-      ["0.826", "holdout R²"],
-      ["5.9 min", "model MAE"],
-    ],
-    highlights: [
-      "Compared Linear Regression, Random Forest, and Gradient Boosting",
-      "Validated weather and traffic effects with statistical tests",
-      "Delivered a 4-module React dashboard and 5-sheet Excel report",
-    ],
-    tags: ["Python", "SQL", "ML", "React", "Excel"],
-    live: "https://quick-commerce-pulse.vercel.app/",
-    github: "https://github.com/2shriyansh-ai/QuickCommerce-Pulse",
-    theme: "orange",
-  },
-  {
-    index: "02",
-    kind: "INVENTORY INTELLIGENCE",
-    title: "Zepto Inventory Intelligence",
-    description:
-      "A business-focused analysis of pricing, discounts, stock availability, category performance, and SKU-level value signals.",
-    metrics: [
-      ["3,731", "clean SKUs"],
-      ["14", "categories"],
-      ["453", "stockouts"],
-    ],
-    highlights: [
-      "Measured a 12.1% out-of-stock rate across the analyzed inventory",
-      "Answered revenue, discount, stock-pressure, and value questions in SQL",
-      "Published a searchable Streamlit decision dashboard",
-    ],
-    tags: ["PostgreSQL", "Python", "Pandas", "Streamlit"],
-    live: "https://zepto-inventory-intelligence.streamlit.app/",
-    github: "https://github.com/2shriyansh-ai/Zepto-Inventory-Intelligence",
-    theme: "lime",
-  },
-  {
-    index: "03",
-    kind: "COLLABORATIVE AI SYSTEM",
-    title: "UNI-RAG Agent",
-    description:
-      "A four-person academic project exploring secure, offline retrieval across PDFs, Office documents, images, and scanned content.",
-    metrics: [
-      ["100%", "offline design"],
-      ["4+", "document types"],
-      ["1,000", "char chunks"],
-    ],
-    highlights: [
-      "Uses local Phi-3 generation, ChromaDB, MiniLM embeddings, and MMR retrieval",
-      "Processes documents through OCR, structural parsing, and isolated vector stores",
-      "Returns grounded answers with source citations and role-based filtering",
-    ],
-    tags: ["FastAPI", "LangChain", "ChromaDB", "OCR", "Phi-3"],
-    live: null,
-    github: "https://github.com/2shriyansh-ai/UNI-RAG-agent",
-    theme: "blue",
-  },
-  {
-    index: "04",
-    kind: "AI PRODUCT ENGINEERING",
-    title: "SmartTrip AI",
-    description:
-      "A personalized travel planner that turns four preferences into structured hotel recommendations and day-wise itineraries.",
-    metrics: [
-      ["4", "planning inputs"],
-      ["4", "integrated services"],
-      ["3", "journey stages"],
-    ],
-    highlights: [
-      "Routes Gemini requests through a validated Vercel serverless API",
-      "Supports Google OAuth and Firestore-backed saved journeys",
-      "Designed a responsive discovery, planning, and trip-library experience",
-    ],
-    tags: ["Gemini AI", "React", "Firebase", "Vercel"],
-    live: "https://ai-trip-planner-lake-ten.vercel.app/",
-    github: "https://github.com/2shriyansh-ai/AI-Trip-Planner",
-    theme: "violet",
-  },
+  { number:"01", name:"ProofReview", pitch:"An agentic code reviewer that has to prove its claims before it comments.", detail:"Maps Git diffs to exact lines, retrieves AST context, generates bounded candidates, challenges each finding and explicitly abstains when evidence is weak.", stack:"PYTHON · FASTAPI · OPENAI · GITHUB API", proof:["22 TESTS · CI READY","8/8 SYNTHETIC CASES","5 HIGH-SIGNAL CHECKS"], demo:"https://2shriyansh-ai.github.io/ProofReview/", caseStudy:"https://2shriyansh-ai.github.io/ProofReview/case-study.html", code:"https://github.com/2shriyansh-ai/ProofReview", visual:"review" },
+  { number:"02", name:"Quick Commerce Pulse", pitch:"Turns delivery and restaurant data into decisions people can inspect.", detail:"Analyzed 2,075 delivery records, compared three regression models and shipped the results through a responsive React dashboard and reporting suite.", stack:"PYTHON · SQL · REACT · POWER BI", proof:["R² 0.826","MAE 5.9 MIN","2,075 RECORDS"], demo:"https://quick-commerce-pulse.vercel.app/", code:"https://github.com/2shriyansh-ai/QuickCommerce-Pulse", visual:"analytics" },
+  { number:"03", name:"UNI-RAG Agent", pitch:"Private, offline retrieval across documents, images and scans.", detail:"A collaborative multimodal RAG system with OCR citations, isolated ChromaDB stores, role-aware retrieval and a 10-case evaluation harness.", stack:"PYTHON · PHI-3 · CHROMADB · MINILM", proof:["4+ DOCUMENT TYPES","OCR CITATIONS","10-CASE HARNESS"], code:"https://github.com/2shriyansh-ai/UNI-RAG-agent", visual:"rag" },
+];
+const experience = [
+  ["Nov 2026 — Present","Applied AI and Data Intern","Wipro · Hyderabad","Supporting applied AI and data initiatives while learning how production teams take intelligent systems from experimentation to dependable delivery."],
+  ["May — Sep 2026","Frontend Developer Intern","Solaiera AI Solutions","Shipped four AI-powered educator workflows, built a nine-input lesson-plan generator and helped reduce access to core classroom tools from three navigation steps to one."],
+  ["2026","Open-source product builder","github.com/2shriyansh-ai","Built an evidence-backed code reviewer, a multimodal RAG agent and data products with working demos, evaluation harnesses and measurable outcomes."],
+  ["2023 — 2027","B.Tech, Computer Science and Engineering","GRIET · Hyderabad","Studying computer science while building applied AI, analytics and full-stack projects beyond coursework."],
 ];
 
-export default function Home() {
-  return (
+function ProjectVisual({type}) {
+  if(type==="review") return <div className="project-visual review-ui"><div className="mini-top"><span>payments/client.py</span><b>VERIFIED</b></div><code><i>+ response = requests.get(url)</i></code><div className="mini-finding"><small>RELIABILITY · LINE 19</small><strong>External request can block without a timeout</strong><span>Evidence threshold passed · 93%</span></div></div>;
+  if(type==="analytics") return <div className="project-visual analytics-ui"><div className="bars"><i/><i/><i/><i/><i/><i/></div><div className="metric-row"><span><b>0.826</b> R²</span><span><b>5.9</b> MAE</span><span><b>2,075</b> rows</span></div></div>;
+  return <div className="project-visual rag-ui"><div className="doc-stack"><i/><i/><i/></div><div className="rag-path"><span>OCR</span><b>→</b><span>RETRIEVE</span><b>→</b><span>CITE</span></div><p>“The answer is grounded in page 4 of the uploaded policy.”</p></div>;
+}
+
+export default function App(){
+  const [dark,setDark]=useState(true); const [time,setTime]=useState("");
+  useEffect(()=>{const tick=()=>setTime(new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date()));tick();const timer=setInterval(tick,30000);return()=>clearInterval(timer)},[]);
+  useEffect(()=>{document.documentElement.dataset.theme=dark?"dark":"light"},[dark]);
+  useEffect(()=>{const observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.isIntersecting&&entry.target.classList.add("visible")),{threshold:.12});document.querySelectorAll("[data-reveal]").forEach(el=>observer.observe(el));return()=>observer.disconnect()},[]);
+  return <>
+    <a className="skip" href="#work">Skip to work</a>
+    <header className="site-header"><a className="logo" href="#top" aria-label="Back to top">ST<span>.</span></a><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button className="theme" onClick={()=>setDark(v=>!v)} aria-label="Switch color theme">{dark?"◐":"◑"}</button></header>
     <main id="top">
-      <AmbientBackground />
-      <header className="nav-shell">
-        <a className="brand" href="#top" aria-label="Shriyansh Tummala home">
-          <span>ST</span>
-          <strong>SHRIYANSH TUMMALA</strong>
-        </a>
-        <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a className="nav-cta" href="#contact">Let&apos;s talk ↗</a>
-        </nav>
-      </header>
-
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="eyebrow"><span /> DATA · AI · PRODUCT SYSTEMS</div>
-        <h1 id="hero-title">Building useful systems<br /><em>from complex information.</em></h1>
-        <div className="hero-bottom">
-          <p>
-            Analytics, intelligent systems, and interfaces—from raw inputs to
-            working products.
-          </p>
-          <div className="hero-actions">
-            <a className="button primary" href="#work">Explore my work ↓</a>
-            <a className="button ghost" href="mailto:2shriyansh@gmail.com">Email me ↗</a>
-          </div>
-        </div>
-        <div className="proof-grid" aria-label="Selected proof points">
-          <div><strong>5,806+</strong><span>real records analyzed</span></div>
-          <div><strong>4</strong><span>deployed / documented products</span></div>
-          <div><strong>0.826</strong><span>best holdout R²</span></div>
-          <div><strong>4</strong><span>production AI workflows shipped</span></div>
-        </div>
-      </section>
-
-      <section className="section projects" id="work">
-        <div className="section-heading">
-          <div><span className="section-number">01</span><p>SELECTED WORK</p></div>
-          <h2>Projects with<br /><em>measurable proof.</em></h2>
-        </div>
-        <div className="project-list">
-          {projects.map((project) => (
-            <article className={`project-card ${project.theme}`} key={project.title}>
-              <div className="project-topline">
-                <span>{project.index}</span><span>{project.kind}</span>
-              </div>
-              <div className="project-content">
-                <div className="project-copy">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-                  <div className="tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-                  <div className="project-links">
-                    {project.live && <a href={project.live} target="_blank" rel="noreferrer">Live demo ↗</a>}
-                    <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-                  </div>
-                </div>
-                <div className="metric-stack">
-                  {project.metrics.map(([value, label]) => (
-                    <div key={label}><strong>{value}</strong><span>{label}</span></div>
-                  ))}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section findings">
-        <div className="section-heading compact">
-          <div><span className="section-number">02</span><p>ANALYTICAL FINDINGS</p></div>
-          <h2>Insights uncovered.<br /><em>Not just tools used.</em></h2>
-        </div>
-        <div className="finding-grid">
-          <article><span>WEATHER EFFECT</span><strong>+6.64<small> min</small></strong><p>Average delivery-time increase in rain versus clear weather.</p></article>
-          <article><span>SERVICE LEVEL</span><strong>58.5<small>%</small></strong><p>Analyzed deliveries completed within the 60-minute threshold.</p></article>
-          <article><span>STOCK PRESSURE</span><strong>12.1<small>%</small></strong><p>Out-of-stock rate found across 3,731 cleaned Zepto SKUs.</p></article>
-          <article><span>MODEL SELECTION</span><strong>3<small> models</small></strong><p>Compared on holdout data before choosing the simplest winner.</p></article>
-        </div>
-      </section>
-
-      <section className="section experience" id="experience">
-        <div className="section-heading compact">
-          <div><span className="section-number">03</span><p>EXPERIENCE</p></div>
-          <h2>Shipping into<br /><em>real workflows.</em></h2>
-        </div>
-        <div className="experience-card">
-          <div className="role">
-            <p>MAY 2026 — PRESENT</p>
-            <h3>Frontend Developer Intern</h3>
-            <strong>Solaiera AI Solutions</strong>
-          </div>
-          <div className="experience-points">
-            <div><strong>04</strong><p>AI-powered teacher workflows shipped into Vaidushi&apos;s assistant dashboard.</p></div>
-            <div><strong>09</strong><p>Configurable parameters in the AI Lesson Plan Generator.</p></div>
-            <div><strong>3→1</strong><p>Navigation steps after centralizing lesson planning in one hub.</p></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section process">
-        <div className="section-heading compact">
-          <div><span className="section-number">04</span><p>MY APPROACH</p></div>
-          <h2>From raw input<br /><em>to useful output.</em></h2>
-        </div>
-        <ol className="process-grid">
-          <li><span>01</span><strong>Collect</strong><p>Start with real data and understand its grain.</p></li>
-          <li><span>02</span><strong>Clean</strong><p>Validate, normalize, and document assumptions.</p></li>
-          <li><span>03</span><strong>Analyze</strong><p>Use SQL, EDA, and statistics to test ideas.</p></li>
-          <li><span>04</span><strong>Model</strong><p>Compare alternatives on honest holdout metrics.</p></li>
-          <li><span>05</span><strong>Communicate</strong><p>Ship dashboards people can actually use.</p></li>
-        </ol>
-      </section>
-
-      <section className="section skills" id="skills">
-        <div className="section-heading compact">
-          <div><span className="section-number">05</span><p>TOOLKIT</p></div>
-          <h2>Data-first.<br /><em>Frontend-capable.</em></h2>
-        </div>
-        <div className="skill-groups">
-          <div><span>ANALYSIS</span><p>Python · SQL · Pandas · NumPy · EDA · Statistical Analysis</p></div>
-          <div><span>DATA & BI</span><p>PostgreSQL · Excel · Power BI · ETL Pipelines · KPI Dashboards</p></div>
-          <div><span>AI & APIS</span><p>Gemini API · RAG · ChromaDB · REST APIs · JSON · Prompt Engineering</p></div>
-          <div><span>PRODUCT</span><p>React · TypeScript · JavaScript · Tailwind CSS · Vercel · Firebase</p></div>
-        </div>
-        <div className="credential-row">
-          <div><span>CERTIFICATION</span><strong>Oracle Cloud Infrastructure 2025</strong><p>Generative AI Professional · Sep 2025</p></div>
-          <div><span>EDUCATION</span><strong>B.Tech — Computer Science & Engineering</strong><p>GRIET, Hyderabad · CGPA 7.4 · Expected May 2027</p></div>
-        </div>
-      </section>
-
-      <footer id="contact">
-        <p>AVAILABLE FOR DATA ANALYST INTERNSHIPS, BI ROLES & ANALYTICS-FOCUSED PRODUCT WORK</p>
-        <h2>Let&apos;s build something<br /><em>useful.</em></h2>
-        <a className="footer-email" href="mailto:2shriyansh@gmail.com">2shriyansh@gmail.com ↗</a>
-        <div className="footer-bottom">
-          <span>© 2026 SHRIYANSH TUMMALA</span>
-          <div>
-            <a href="https://github.com/2shriyansh-ai" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://linkedin.com/in/shriyansh-tummala-139076374" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="#top">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
-    </main>
-  );
+      <section className="hero"><div className="facts"><span>CURRENTLY</span><strong>Final-year B.Tech CSE</strong><span>BASED IN</span><strong>Hyderabad, India · {time} IST</strong><span>STATUS</span><strong><i/>Open to work</strong></div><div className="hero-copy" data-reveal><h1>Applied AI,<br/>intelligent data systems<br/><em>& full-stack products.</em></h1><p>Hi, I’m Shriyansh. I turn real user requirements into practical AI systems, data products and responsive applications.</p><div className="hero-proof"><i/> 3 FLAGSHIP PROJECTS · 22 PROOFREVIEW TESTS · LIVE DEMOS</div><div className="actions"><a className="primary" href="#work">See my work</a><a href="/resume.pdf" target="_blank">Résumé</a><a href="https://github.com/2shriyansh-ai" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/shriyansh-tummala-139076374" target="_blank" rel="noreferrer">LinkedIn</a></div></div></section>
+      <section className="section" id="work"><div className="section-title" data-reveal><h2><span>(01)</span> Selected work</h2><p>03 PROJECTS · 2026</p></div><div className="project-list">{projects.map(project=><article className="project" key={project.name} data-reveal><ProjectVisual type={project.visual}/><div className="project-copy"><a className="project-title" href={project.caseStudy||project.demo||project.code} target="_blank" rel="noreferrer"><span>{project.number}</span><h3>{project.name}</h3></a><h4>{project.pitch}</h4><p>{project.detail}</p><b className="stack">{project.stack}</b><div className="proof-links">{project.proof.map(item=><span key={item}>{item}</span>)}</div><div className="project-actions">{project.demo&&<a href={project.demo} target="_blank" rel="noreferrer">Live demo</a>}{project.caseStudy&&<a href={project.caseStudy} target="_blank" rel="noreferrer">Case study</a>}<a href={project.code} target="_blank" rel="noreferrer">View code</a></div></div></article>)}</div><p className="all-work" data-reveal>Every featured project includes reproducible evidence, a working interface or an evaluation harness. <a href="https://github.com/2shriyansh-ai" target="_blank" rel="noreferrer">More on GitHub</a></p></section>
+      <section className="section" id="experience"><div className="section-title" data-reveal><h2><span>(02)</span> Experience</h2><p>TIMELINE</p></div><div className="timeline">{experience.map(([date,role,org,text])=><article key={role} data-reveal><time>{date}</time><div><h3>{role}</h3><p><strong>{org}</strong> · {text}</p></div></article>)}</div></section>
+      <section className="section about" id="about"><div className="section-title" data-reveal><h2><span>(03)</span> About</h2><p>WHO I AM</p></div><div className="about-grid" data-reveal><p className="about-lede">Most of what I build sits where <em>AI, data and product engineering</em> meet.</p><div className="bio"><p>I’m a Computer Science undergraduate at GRIET, Hyderabad, and a technology enthusiast interested in applied AI, intelligent data systems and full-stack development.</p><p>At Solaiera AI Solutions, I helped build AI-powered tools for educators. That experience taught me to translate end-user requirements into practical, responsive features and integrate APIs in a production-oriented application. I’m now an Applied AI and Data Intern at Wipro.</p><p>Outside engineering, I coordinate sponsorship outreach and partnerships for TEDxGRIET and lead publicity for Rhythms, managing promotions, social media and audience engagement.</p></div></div><dl className="stats" data-reveal><div><dt>22</dt><dd>automated tests in ProofReview</dd></div><div><dt>3</dt><dd>flagship projects</dd></div><div><dt>2,075</dt><dd>delivery records analysed</dd></div></dl><div className="skills" data-reveal><div><h3>LANGUAGES</h3><p>Python<br/>SQL<br/>JavaScript<br/>TypeScript</p></div><div><h3>AI & AGENTS</h3><p>RAG<br/>Prompt engineering<br/>OpenAI & Gemini APIs<br/>LLM evaluation</p></div><div><h3>DATA & BACKEND</h3><p>FastAPI<br/>Pandas & NumPy<br/>PostgreSQL<br/>ETL pipelines</p></div><div><h3>PRODUCT</h3><p>React<br/>Responsive UI<br/>GitHub Actions<br/>Vercel & Firebase</p></div></div></section>
+      <section className="section resume" id="resume"><div className="section-title" data-reveal><h2><span>(04)</span> Résumé</h2><p>ONE PAGE · PDF</p></div><div className="resume-card" data-reveal><div><p>The concise version: internships, education, projects, skills and leadership—all on one page.</p><small>Updated December 2026. For anything else, email <a href="mailto:2shriyansh@gmail.com">2shriyansh@gmail.com</a>.</small></div><a className="primary" href="/resume.pdf" download>Download PDF</a></div></section>
+      <section className="contact" id="contact" data-reveal><span>(05) CONTACT</span><p>Have an internship, project or idea in mind?</p><a className="contact-line" href="mailto:2shriyansh@gmail.com?subject=Hello%20from%20your%20portfolio">Let’s build something useful.</a><div className="contact-links"><a href="mailto:2shriyansh@gmail.com">Email</a><a href="https://linkedin.com/in/shriyansh-tummala-139076374" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/2shriyansh-ai" target="_blank" rel="noreferrer">GitHub</a><a href="/resume.pdf" target="_blank">Résumé</a></div></section>
+    </main><footer><span>© 2026 Shriyansh Tummala</span><a href="#top">Back to top</a></footer>
+  </>;
 }
